@@ -19,14 +19,18 @@ function ProjectCard({ project }) {
           ))}
         </div>
         <div className="project-card__links">
-          <a href={project.liveUrl}>
-            看看页面
-            <ArrowUpRight size={16} />
-          </a>
-          <a href={project.codeUrl}>
-            翻翻代码
-            <ArrowUpRight size={16} />
-          </a>
+          {project.liveUrl && project.liveUrl !== '#' && (
+            <a href={project.liveUrl}>
+              看看页面
+              <ArrowUpRight size={16} />
+            </a>
+          )}
+          {project.codeUrl && project.codeUrl !== '#' && (
+            <a href={project.codeUrl}>
+              翻翻代码
+              <ArrowUpRight size={16} />
+            </a>
+          )}
         </div>
       </div>
     </BentoCard>

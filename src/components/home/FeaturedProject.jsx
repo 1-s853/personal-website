@@ -28,14 +28,18 @@ function FeaturedProject() {
               ))}
             </div>
             <div className="featured-project__links">
-              <a href={featuredProject.liveUrl}>
-                看看页面
-                <ArrowUpRight size={16} />
-              </a>
-              <a href={featuredProject.codeUrl}>
-                翻翻代码
-                <ArrowUpRight size={16} />
-              </a>
+              {featuredProject.liveUrl && featuredProject.liveUrl !== '#' && (
+                <a href={featuredProject.liveUrl}>
+                  看看页面
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
+              {featuredProject.codeUrl && featuredProject.codeUrl !== '#' && (
+                <a href={featuredProject.codeUrl}>
+                  翻翻代码
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
             </div>
           </div>
         </BentoCard>
