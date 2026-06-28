@@ -1,0 +1,55 @@
+import { ArrowRight, Mail } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { profile } from '../../data/profile';
+import Typewriter from '../ui/Typewriter';
+import ShaderBackground from './ShaderBackground';
+
+const heroRoles = ['写代码的人', '喜欢界面的人', '长期折腾者'];
+
+function HeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+
+  const content = (
+    <>
+      <p className="hero__eyebrow">{profile.heroBadge}</p>
+      <h1 className="hero__title">{profile.name}</h1>
+      <p className="hero__subtitle">
+        <Typewriter words={heroRoles} />
+      </p>
+      <p className="hero__description">{profile.shortIntro}</p>
+      <div className="hero__actions">
+        <Link className="button button--primary" to={profile.cta.primary.href}>
+          {profile.cta.primary.label}
+          <ArrowRight size={18} />
+        </Link>
+        <a className="button button--secondary" href={profile.cta.secondary.href}>
+          <Mail size={18} />
+          {profile.cta.secondary.label}
+        </a>
+      </div>
+    </>
+  );
+
+  return (
+    <section className="hero-section">
+      <ShaderBackground />
+      <div className="hero-section__inner">
+        {prefersReducedMotion ? (
+          <div className="hero">{content}</div>
+        ) : (
+          <motion.div
+            className="hero"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {content}
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default HeroSection;
