@@ -1,13 +1,23 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 
-const GITHUB_API = 'https://api.github.com';
+const BASE = 'https://api.github.com';
 
-async function tryFetch(urls) {
+async function tryFetch(path) {
+  // 同时尝试多个来源
+  const urls = [
+    `${BASE}${path}`,
+    `https://gh-proxy.com/${BASE}${path}`,
+  ];
   for (const url of urls) {
     try {
-      const res = await fetch(url);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timer);
       if (res.ok) return await res.json();
-    } catch {}
+    } catch {
+      continue;
+    }
   }
   return null;
 }
@@ -21,30 +31,23 @@ export function useGitHub(username) {
     if (!username) return;
     setLoading(true);
 
-    // 先试直连，再试代理
-    const directUrl = `${GITHUB_API}/users/${username}`;
-    const proxyUrl = `https://gh-proxy.com${GITHUB_API}/users/${username}`;
-
-    tryFetch([directUrl, proxyUrl]).then((data) => {
-      if (data) setProfile(data);
-    });
-
-    const reposDirect = `${GITHUB_API}/users/${username}/repos?sort=updated&per_page=6&type=owner`;
-    const reposProxy = `https://gh-proxy.com${GITHUB_API}/users/${username}/repos?sort=updated&per_page=6&type=owner`;
-
-    tryFetch([reposDirect, reposProxy]).then((data) => {
-      if (data) {
-        const sorted = data.sort((a, b) => b.stargazers_count - a.stargazers_count);
-        setRepos(sorted.slice(0, 6));
-      }
-    }).finally(() => {
-      setLoading(false);
-    });
+    Promise.all([
+      tryFetch(`/users/${username}`),
+      tryFetch(`/users/${username}/repos?sort=updated&per_page=6&type=owner`),
+    ])
+      .then(([profileData, reposData]) => {
+        if (profileData) setProfile(profileData);
+        if (reposData) {
+          const sorted = reposData.sort((a, b) => b.stargazers_count - a.stargazers_count);
+          setRepos(sorted.slice(0, 6));
+        }
+      })
+      .finally(() => setLoading(false));
   }, [username]);
 
   const fallbackProfile = {
     login: username,
-    public_repos: 0,
+    public_repos: repos.length || 0,
     followers: 0,
     following: 0,
     avatar_url: '',
