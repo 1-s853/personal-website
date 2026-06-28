@@ -9,7 +9,7 @@ export const profile = {
     '这个网站更像我的数字笔记本，用来整理学到的东西和做过的练习，不是商业展示。',
   ],
   location: '中国',
-  email: 'zhangyize@example.com',
+  email: '1911252165@qq.com',
   avatar: '/avatar.webp',
   heroBadge: "Hi! 我是",
   cta: {
