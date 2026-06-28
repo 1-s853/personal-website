@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, LogIn, Sparkles, User } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, LogIn, Sparkles } from 'lucide-react';
 
 function LoginModal({ onSuccess, onBack }) {
   const [username, setUsername] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState(null);
   const [shake, setShake] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -14,9 +17,13 @@ function LoginModal({ onSuccess, onBack }) {
       setTimeout(() => setShake(false), 500);
       return;
     }
-    // 存入 localStorage
-    localStorage.setItem('zyz_user', JSON.stringify({ name, loginAt: Date.now() }));
-    onSuccess();
+    setIsLoading(true);
+    // 模拟加载，让用户感受到"正在进入"的仪式感
+    setTimeout(() => {
+      localStorage.setItem('zyz_user', JSON.stringify({ name, loginAt: Date.now() }));
+      setIsLoading(false);
+      onSuccess();
+    }, 800);
   };
 
   return (
@@ -26,49 +33,100 @@ function LoginModal({ onSuccess, onBack }) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
-      {/* 背景 */}
+      {/* 简化的粒子背景（暗色渐变替代，避免粒子重叠） */}
       <div className="splash-screen__bg">
         <div className="splash-screen__orb splash-screen__orb--primary" />
         <div className="splash-screen__orb splash-screen__orb--accent" />
-        <div className="splash-screen__grid" />
       </div>
 
-      {/* 登录卡片 */}
       <div className="splash-screen__content">
         <motion.div
           className="login-card"
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          initial={{ opacity: 0, scale: 0.92, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
+          {/* 标题 */}
           <div className="login-card__header">
-            <Sparkles size={24} className="login-card__icon" />
+            <motion.div
+              animate={{ rotate: [0, 15, -15, 0] }}
+              transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+            >
+              <Sparkles size={26} className="login-card__icon" />
+            </motion.div>
             <h2>登入空间</h2>
-            <p>输入一个昵称，这会是你在本站的称呼</p>
+            <p>输入昵称就可以进入啦</p>
           </div>
 
           <form className="login-card__form" onSubmit={handleSubmit}>
+            {/* 昵称输入框 —— 浮动标签 */}
             <motion.div
               className={`login-card__input-wrapper ${shake ? 'login-card__input-wrapper--shake' : ''}`}
-              animate={shake ? { x: [0, -6, 6, -6, 6, -3, 0] } : {}}
-              transition={{ duration: 0.4 }}
+              animate={
+                shake
+                  ? { x: [0, -6, 6, -6, 6, -3, 0] }
+                  : focusedField === 'username'
+                    ? { scale: 1.02 }
+                    : { scale: 1 }
+              }
+              transition={shake ? { duration: 0.4 } : { duration: 0.2 }}
             >
-              <User size={18} className="login-card__input-icon" />
+              <span className="login-card__label">昵称</span>
               <input
                 className="login-card__input"
                 type="text"
-                placeholder="你的昵称..."
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                autoFocus
+                onFocus={() => setFocusedField('username')}
+                onBlur={() => setFocusedField(null)}
+                placeholder="你的称呼..."
                 maxLength={20}
+                autoFocus
               />
             </motion.div>
 
-            <button type="submit" className="login-card__button">
-              <LogIn size={18} />
-              <span>进 入</span>
-            </button>
+            {/* 密码输入框 —— 仪式感（实际不校验密码） */}
+            <motion.div
+              className="login-card__input-wrapper"
+              animate={focusedField === 'password' ? { scale: 1.02 } : { scale: 1 }}
+              transition={{ duration: 0.2 }}
+            >
+              <span className="login-card__label">密码</span>
+              <input
+                className="login-card__input"
+                type={showPassword ? 'text' : 'password'}
+                onFocus={() => setFocusedField('password')}
+                onBlur={() => setFocusedField(null)}
+                placeholder="随便输什么都行..."
+                maxLength={20}
+              />
+              <button
+                type="button"
+                className="login-card__eye"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? '隐藏密码' : '显示密码'}
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </motion.div>
+
+            {/* 进入按钮 */}
+            <motion.button
+              type="submit"
+              className="login-card__button"
+              whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(139,92,246,0.4)' }}
+              whileTap={{ scale: 0.98 }}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <span className="login-card__spinner" />
+              ) : (
+                <>
+                  <LogIn size={18} />
+                  <span>进 入</span>
+                </>
+              )}
+            </motion.button>
           </form>
 
           <button className="login-card__back" onClick={onBack}>
