@@ -1,5 +1,5 @@
 export const profile = {
-  name: '张翊泽',
+  name: 'zyz',
   brand: 'zyz的学习网',
   role: '大学生 / 前端初学者 / 技术爱好者',
   shortIntro:
