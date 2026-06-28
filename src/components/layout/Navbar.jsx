@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Moon, Sun } from 'lucide-react';
+import { LogOut, Menu, Moon, Sun } from 'lucide-react';
 import { profile } from '../../data/profile';
 
 const navItems = [
@@ -9,7 +9,7 @@ const navItems = [
   { label: '联系', to: '/contact' },
 ];
 
-function Navbar({ userName, theme, onToggleTheme }) {
+function Navbar({ userName, theme, onToggleTheme, onLogout }) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -31,7 +31,17 @@ function Navbar({ userName, theme, onToggleTheme }) {
         </nav>
         <div className="site-nav__right">
           {userName && (
-            <span className="site-nav__user">你好，{userName}</span>
+            <>
+              <span className="site-nav__user">你好，{userName}</span>
+              <button
+                className="theme-toggle"
+                onClick={onLogout}
+                aria-label="退出登录"
+                title="退出登录"
+              >
+                <LogOut size={16} />
+              </button>
+            </>
           )}
           <button
             className="theme-toggle"

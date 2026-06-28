@@ -44,6 +44,12 @@ function App() {
     setShowSplash(false);
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem('zyz_user');
+    setUser(null);
+    setShowSplash(true);
+  };
+
   if (loading) return null;
 
   if (showSplash) {
@@ -52,7 +58,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <Navbar userName={user?.name} theme={theme} onToggleTheme={toggleTheme} />
+      <Navbar userName={user?.name} theme={theme} onToggleTheme={toggleTheme} onLogout={handleLogout} />
       <main className="app-main">
         <Routes>
           <Route path="/" element={<HomePage userName={user?.name} />} />
