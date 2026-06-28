@@ -7,13 +7,14 @@ import ProjectsPage from './pages/ProjectsPage';
 import BlogPage from './pages/BlogPage';
 import BlogPostPage from './pages/BlogPostPage';
 import SplashScreen from './components/splash/SplashScreen';
+import { useTheme } from './hooks/useTheme';
 
 function App() {
+  const { theme, toggleTheme } = useTheme();
   const [user, setUser] = useState(null);
   const [showSplash, setShowSplash] = useState(true);
   const [loading, setLoading] = useState(true);
 
-  // 启动时检查 localStorage
   useEffect(() => {
     const stored = localStorage.getItem('zyz_user');
     if (stored) {
@@ -23,9 +24,7 @@ function App() {
           setUser(parsed);
           setShowSplash(false);
         }
-      } catch {
-        // 数据异常，重新走登录流程
-      }
+      } catch { /* ignore */ }
     }
     setLoading(false);
   }, []);
@@ -34,8 +33,7 @@ function App() {
     const stored = localStorage.getItem('zyz_user');
     if (stored) {
       try {
-        const parsed = JSON.parse(stored);
-        setUser(parsed);
+        setUser(JSON.parse(stored));
       } catch {
         setUser({ name: '访客' });
       }
@@ -45,7 +43,6 @@ function App() {
     setShowSplash(false);
   };
 
-  // 加载中显示空白，避免闪烁
   if (loading) return null;
 
   if (showSplash) {
@@ -54,7 +51,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <Navbar userName={user?.name} />
+      <Navbar userName={user?.name} theme={theme} onToggleTheme={toggleTheme} />
       <main className="app-main">
         <Routes>
           <Route path="/" element={<HomePage userName={user?.name} />} />

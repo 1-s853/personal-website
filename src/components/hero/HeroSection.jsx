@@ -1,4 +1,4 @@
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
@@ -25,8 +25,18 @@ function HeroSection({ userName }) {
           {profile.cta.primary.label}
           <ArrowRight size={18} />
         </Link>
-        <a className="button button--secondary" href={profile.cta.secondary.href}>
-          <Mail size={18} />
+        {profile.resumeLink && profile.resumeLink !== '#' && (
+          <a
+            className="button button--ghost"
+            href={profile.resumeLink}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Download size={18} />
+            下载简历
+          </a>
+        )}
+        <a className="button button--secondary" href="#contact">
           {profile.cta.secondary.label}
         </a>
       </div>

@@ -1,38 +1,46 @@
-export const skills = [
+export const skillCategories = [
   {
-    category: 'Frontend',
-    items: [
-      { name: 'React', level: '熟练', highlight: true },
-      { name: 'TypeScript', level: '熟练', highlight: true },
-      { name: 'Tailwind CSS', level: '熟练' },
-      { name: 'Framer Motion', level: '熟练' },
+    id: 'frontend',
+    title: '前端开发',
+    skills: [
+      { name: 'React / Next.js', level: 90 },
+      { name: 'TypeScript', level: 85 },
+      { name: 'Tailwind CSS', level: 92 },
+      { name: 'Vue.js', level: 75 },
+      { name: 'Framer Motion', level: 80 },
     ],
   },
   {
-    category: 'Backend',
-    items: [
-      { name: 'Node.js', level: '熟练' },
-      { name: 'Python', level: '熟练', highlight: true },
-      { name: 'FastAPI', level: '熟练' },
-      { name: 'PostgreSQL', level: '熟练' },
+    id: 'backend',
+    title: '后端 & 数据库',
+    skills: [
+      { name: 'Node.js / Express', level: 82 },
+      { name: 'Python / Django', level: 78 },
+      { name: 'PostgreSQL / MySQL', level: 75 },
+      { name: 'MongoDB', level: 70 },
+      { name: 'RESTful API', level: 88 },
     ],
   },
   {
-    category: 'DevOps',
-    items: [
-      { name: 'Docker', level: '熟练' },
-      { name: 'Nginx', level: '良好' },
-      { name: 'GitHub Actions', level: '良好' },
-      { name: 'Vercel', level: '熟练' },
+    id: 'devops',
+    title: 'DevOps & 云服务',
+    skills: [
+      { name: 'Git / GitHub', level: 92 },
+      { name: 'Docker', level: 78 },
+      { name: 'CI/CD (GitHub Actions)', level: 80 },
+      { name: 'Vercel / Netlify', level: 85 },
+      { name: 'Linux 基础', level: 72 },
     ],
   },
   {
-    category: 'Tools',
-    items: [
-      { name: 'Figma', level: '良好' },
-      { name: 'Git', level: '熟练' },
-      { name: 'VS Code', level: '熟练' },
-      { name: 'Claude Code', level: '熟练', highlight: true },
+    id: 'tools',
+    title: '工具 & 其他',
+    skills: [
+      { name: 'VS Code / Cursor', level: 95 },
+      { name: 'Figma', level: 70 },
+      { name: 'Postman', level: 85 },
+      { name: 'Markdown / MDX', level: 88 },
+      { name: 'Prompt Engineering', level: 82 },
     ],
   },
 ];

@@ -1,34 +1,63 @@
-import { skills } from '../../data/skills';
+import { useRef, useState, useEffect } from 'react';
 import AnimatedSection from '../ui/AnimatedSection';
-import BentoCard from '../ui/BentoCard';
 import SectionTitle from '../ui/SectionTitle';
-import TagBadge from '../ui/TagBadge';
+import GlassCard from '../ui/GlassCard';
+import { skillCategories } from '../../data/skills';
+
+function SkillBar({ name, level }) {
+  const [width, setWidth] = useState(0);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setWidth(level);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [level]);
+
+  return (
+    <div className="skill-progress" ref={ref}>
+      <span className="tag-badge">{name}</span>
+      <div className="skill-progress__bar">
+        <div
+          className="skill-progress__fill"
+          style={{ width: `${width}%` }}
+        />
+      </div>
+      <span className="skill-progress__label">{level}%</span>
+    </div>
+  );
+}
 
 function SkillsSection() {
   return (
-    <AnimatedSection className="home-grid__skills" as="section">
-      <BentoCard className="skills-card" gridSpan="grid-span-2x2">
-        <SectionTitle
-          eyebrow="平时常用"
-          title="这些是我平时最常用、也最愿意继续打磨的技术栈"
-          description="没有刻意做成能力售卖页面，只是把日常使用频率高、投入时间多的方向整理出来，方便自己回顾，也方便访客快速了解我在做什么。"
-        />
+    <AnimatedSection className="home-grid__skills">
+      <SectionTitle
+        eyebrow="技术栈"
+        heading="Skills & Tech Stack"
+        description="日常使用频率高、投入时间多的技术方向"
+      />
+      <GlassCard className="bento-card">
         <div className="skills-groups">
-          {skills.map((group) => (
-            <div key={group.category} className="skills-group">
-              <h3>{group.category}</h3>
+          {skillCategories.map((cat) => (
+            <div className="skills-group" key={cat.id}>
+              <h3>{cat.title}</h3>
               <div className="skills-group__items">
-                {group.items.map((item) => (
-                  <TagBadge key={item.name} active={item.highlight}>
-                    {item.name}
-                    <span className="tag-badge__meta">{item.level}</span>
-                  </TagBadge>
+                {cat.skills.map((skill) => (
+                  <SkillBar key={skill.name} name={skill.name} level={skill.level} />
                 ))}
               </div>
             </div>
           ))}
         </div>
-      </BentoCard>
+      </GlassCard>
     </AnimatedSection>
   );
 }

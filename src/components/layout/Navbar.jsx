@@ -1,16 +1,14 @@
 import { Link, NavLink } from 'react-router-dom';
-import { Menu } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { profile } from '../../data/profile';
 
 const navItems = [
   { label: '首页', to: '/' },
   { label: '作品', to: '/projects' },
   { label: '博客', to: '/blog' },
-  { label: '关于', to: '/#about' },
-  { label: '联系', to: '/#contact' },
 ];
 
-function Navbar({ userName }) {
+function Navbar({ userName, theme, onToggleTheme }) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -32,10 +30,16 @@ function Navbar({ userName }) {
         </nav>
         <div className="site-nav__right">
           {userName && (
-            <span className="site-nav__user">
-              你好，{userName}
-            </span>
+            <span className="site-nav__user">你好，{userName}</span>
           )}
+          <button
+            className="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'}
+            title={theme === 'dark' ? '亮色模式' : '暗色模式'}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
           <button className="menu-button" type="button" aria-label="打开导航菜单">
             <Menu size={18} />
           </button>

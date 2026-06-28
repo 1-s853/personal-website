@@ -11,32 +11,16 @@ export const profile = {
   location: '中国',
   email: 'hello@example.com',
   avatar: '/avatar.webp',
-  heroBadge: 'Hello, I\'m',
+  heroBadge: "Hello, I'm",
   cta: {
-    primary: {
-      label: '查看作品',
-      href: '/projects',
-    },
-    secondary: {
-      label: '联系我',
-      href: '#contact',
-    },
+    primary: { label: '查看作品', href: '/projects' },
+    secondary: { label: '联系我', href: '#contact' },
   },
+  resumeLink: '#',
+  githubUsername: '', // TODO: 填写 GitHub 用户名
   socialLinks: [
-    {
-      label: 'GitHub',
-      href: 'https://github.com/',
-      icon: 'github',
-    },
-    {
-      label: 'Gitee',
-      href: 'https://gitee.com/',
-      icon: 'gitee',
-    },
-    {
-      label: 'B站',
-      href: 'https://space.bilibili.com/',
-      icon: 'bilibili',
-    },
+    { label: 'GitHub', href: 'https://github.com/' },
+    { label: 'Gitee', href: 'https://gitee.com/' },
+    { label: 'B站', href: 'https://space.bilibili.com/' },
   ],
 };
