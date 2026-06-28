@@ -1,23 +1,23 @@
 export const profile = {
-  name: '张某某',
+  name: 'zyz',
   brand: 'zyz的学习网',
-  role: '全栈开发者 / UI 设计爱好者 / 开源贡献者',
+  role: '大学生 / 前端初学者 / 技术爱好者',
   shortIntro:
-    '这里更像是我的数字笔记本，放一些作品、文章、想法和最近在折腾的内容。',
+    '一个在学计算机的大学生，这里放我的学习笔记、练手项目和日常折腾的记录。',
   longIntro: [
-    '我喜欢把零散的灵感整理成具体的页面和小项目，也乐于记录做东西时踩过的坑与得到的经验。',
-    '这个网站不会追求商业表达，更像一个长期更新的个人空间，用来沉淀兴趣、学习和阶段性成果。',
+    '目前还在不断摸索自己喜欢的方向，前端、后端、AI 都在尝试。',
+    '这个网站更像我的数字笔记本，用来整理学到的东西和做过的练习，不是商业展示。',
   ],
   location: '中国',
   email: 'hello@example.com',
   avatar: '/avatar.webp',
-  heroBadge: "Hello, I'm",
+  heroBadge: "Hi! 我是",
   cta: {
-    primary: { label: '查看作品', href: '/projects' },
+    primary: { label: '看看作品', href: '/projects' },
     secondary: { label: '联系我', href: '#contact' },
   },
-  resumeLink: '#',
-  githubUsername: '', // TODO: 填写 GitHub 用户名
+  resumeLink: '',
+  githubUsername: '',
   socialLinks: [
     { label: 'GitHub', href: 'https://github.com/' },
     { label: 'Gitee', href: 'https://gitee.com/' },

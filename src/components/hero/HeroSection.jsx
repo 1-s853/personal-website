@@ -1,11 +1,11 @@
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
 import Typewriter from '../ui/Typewriter';
 import ShaderBackground from './ShaderBackground';
 
-const heroRoles = ['写代码的人', '喜欢界面的人', '长期折腾者'];
+const heroRoles = ['一个在学计算机的大学生', '喜欢折腾各种技术', '前端和AI都在摸索中'];
 
 function HeroSection({ userName }) {
   const prefersReducedMotion = useReducedMotion();
@@ -25,17 +25,6 @@ function HeroSection({ userName }) {
           {profile.cta.primary.label}
           <ArrowRight size={18} />
         </Link>
-        {profile.resumeLink && profile.resumeLink !== '#' && (
-          <a
-            className="button button--ghost"
-            href={profile.resumeLink}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Download size={18} />
-            下载简历
-          </a>
-        )}
         <a className="button button--secondary" href="#contact">
           {profile.cta.secondary.label}
         </a>

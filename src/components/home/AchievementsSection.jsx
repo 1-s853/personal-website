@@ -35,9 +35,9 @@ function AchievementsSection() {
   return (
     <AnimatedSection className="home-grid__achievements">
       <SectionTitle
-        eyebrow="成就"
-        heading="Achievements & Certifications"
-        description="一些在学习和工作中获得的认可"
+        eyebrow="里程碑"
+        heading="折腾过的事情"
+        description="不是什么正经证书，就是一路走来的一些小成就"
       />
       <GlassCard className="bento-card">
         <div className="achievements-grid">
