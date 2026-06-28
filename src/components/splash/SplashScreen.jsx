@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Particles from '@tsparticles/react';
+import Particles, { ParticlesProvider } from '@tsparticles/react';
+import { loadSlim } from '@tsparticles/slim';
 import LoginModal from '../auth/LoginModal';
 
 const welcomeText = '欢迎来到 zyz 的学习网';
@@ -9,23 +10,30 @@ const particleOptions = {
   background: { color: { value: 'transparent' } },
   fpsLimit: 60,
   particles: {
-    color: { value: '#ffffff' },
+    color: { value: ['#8b5cf6', '#06b6d4', '#a78bfa', '#22d3ee'] },
     links: {
       enable: true,
       color: '#8b5cf6',
-      distance: 140,
-      opacity: 0.25,
+      distance: 130,
+      opacity: 0.45,
+      width: 1.5,
     },
     move: {
       enable: true,
-      speed: 1.2,
+      speed: 1.0,
       direction: 'none',
       random: true,
       straight: false,
+      outModes: 'bounce',
     },
-    number: { value: 60, density: { enable: true } },
-    opacity: { value: 0.4 },
-    size: { value: { min: 1, max: 3 } },
+    number: { value: 80, density: { enable: true } },
+    opacity: { value: 0.7 },
+    size: { value: { min: 2, max: 6 } },
+    shadow: {
+      enable: true,
+      color: '#8b5cf6',
+      blur: 8,
+    },
   },
   interactivity: {
     events: {
@@ -33,8 +41,8 @@ const particleOptions = {
       onClick: { enable: true, mode: 'push' },
     },
     modes: {
-      repulse: { distance: 120, duration: 0.4 },
-      push: { quantity: 3 },
+      repulse: { distance: 150, duration: 0.4 },
+      push: { quantity: 4 },
     },
   },
   detectRetina: true,
@@ -60,9 +68,14 @@ function SplashScreen({ onEnter }) {
     return () => clearInterval(timer);
   }, []);
 
+  const particlesInit = useCallback(async (engine) => {
+    await loadSlim(engine);
+  }, []);
+
   return (
-    <AnimatePresence>
-      {!showLogin ? (
+    <ParticlesProvider init={particlesInit}>
+      <AnimatePresence>
+        {!showLogin ? (
         <motion.div
           className="splash-screen"
           key="splash"
@@ -139,6 +152,7 @@ function SplashScreen({ onEnter }) {
         />
       )}
     </AnimatePresence>
+    </ParticlesProvider>
   );
 }
 
