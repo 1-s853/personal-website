@@ -14,7 +14,7 @@ export const profile = {
   heroBadge: "Hi! 我是",
   cta: {
     primary: { label: '看看作品', href: '/projects' },
-    secondary: { label: '联系我', href: '#contact' },
+    secondary: { label: '联系我', href: '/contact' },
   },
   resumeLink: '',
   githubUsername: '1-s853',

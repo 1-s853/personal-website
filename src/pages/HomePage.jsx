@@ -4,7 +4,6 @@ import SkillsSection from '../components/home/SkillsSection';
 import GitHubSection from '../components/home/GitHubSection';
 import FeaturedProject from '../components/home/FeaturedProject';
 import BlogPreview from '../components/home/BlogPreview';
-import ContactSection from '../components/home/ContactSection';
 
 function HomePage({ userName }) {
   return (
@@ -16,7 +15,6 @@ function HomePage({ userName }) {
         <GitHubSection />
         <FeaturedProject />
         <BlogPreview />
-        <ContactSection />
       </div>
     </div>
   );

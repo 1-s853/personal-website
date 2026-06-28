@@ -6,6 +6,7 @@ const navItems = [
   { label: '首页', to: '/' },
   { label: '作品', to: '/projects' },
   { label: '博客', to: '/blog' },
+  { label: '联系', to: '/contact' },
 ];
 
 function Navbar({ userName, theme, onToggleTheme }) {
