@@ -4,10 +4,10 @@ import SkillsSection from '../components/home/SkillsSection';
 import FeaturedProject from '../components/home/FeaturedProject';
 import BlogPreview from '../components/home/BlogPreview';
 
-function HomePage() {
+function HomePage({ userName }) {
   return (
     <div className="page page--home">
-      <HeroSection />
+      <HeroSection userName={userName} />
       <div className="home-grid">
         <AboutSection />
         <SkillsSection />

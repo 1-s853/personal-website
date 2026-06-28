@@ -10,7 +10,7 @@ const navItems = [
   { label: '联系', to: '/#contact' },
 ];
 
-function Navbar() {
+function Navbar({ userName }) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -30,9 +30,16 @@ function Navbar() {
             </NavLink>
           ))}
         </nav>
-        <button className="menu-button" type="button" aria-label="打开导航菜单">
-          <Menu size={18} />
-        </button>
+        <div className="site-nav__right">
+          {userName && (
+            <span className="site-nav__user">
+              你好，{userName}
+            </span>
+          )}
+          <button className="menu-button" type="button" aria-label="打开导航菜单">
+            <Menu size={18} />
+          </button>
+        </div>
       </div>
     </header>
   );

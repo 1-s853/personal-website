@@ -7,12 +7,14 @@ import ShaderBackground from './ShaderBackground';
 
 const heroRoles = ['写代码的人', '喜欢界面的人', '长期折腾者'];
 
-function HeroSection() {
+function HeroSection({ userName }) {
   const prefersReducedMotion = useReducedMotion();
+
+  const greeting = userName ? `${profile.heroBadge} ${userName}` : profile.heroBadge;
 
   const content = (
     <>
-      <p className="hero__eyebrow">{profile.heroBadge}</p>
+      <p className="hero__eyebrow">{greeting}</p>
       <h1 className="hero__title">{profile.name}</h1>
       <p className="hero__subtitle">
         <Typewriter words={heroRoles} />
