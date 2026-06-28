@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'zyz',
+  name: '张翊泽',
   brand: 'zyz的学习网',
   role: '大学生 / 前端初学者 / 技术爱好者',
   shortIntro:
@@ -9,7 +9,7 @@ export const profile = {
     '这个网站更像我的数字笔记本，用来整理学到的东西和做过的练习，不是商业展示。',
   ],
   location: '中国',
-  email: 'hello@example.com',
+  email: 'zhangyize@example.com',
   avatar: '/avatar.webp',
   heroBadge: "Hi! 我是",
   cta: {
@@ -17,10 +17,9 @@ export const profile = {
     secondary: { label: '联系我', href: '#contact' },
   },
   resumeLink: '',
-  githubUsername: '',
+  githubUsername: '1-s853',
   socialLinks: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'Gitee', href: 'https://gitee.com/' },
-    { label: 'B站', href: 'https://space.bilibili.com/' },
+    { label: 'GitHub', href: 'https://github.com/1-s853' },
+    { label: 'B站', href: 'https://space.bilibili.com/504758753' },
   ],
 };

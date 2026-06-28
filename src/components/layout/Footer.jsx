@@ -1,9 +1,8 @@
-import { CodeXml, GitFork, Tv } from 'lucide-react';
+import { CodeXml, Tv } from 'lucide-react';
 import { profile } from '../../data/profile';
 
 const iconMap = {
   GitHub: CodeXml,
-  Gitee: GitFork,
   B站: Tv,
 };
 
