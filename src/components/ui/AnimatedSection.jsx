@@ -34,7 +34,7 @@ function AnimatedSection({
       className={className}
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once, amount: 0.2 }}
+      viewport={{ once, amount: "some" }}
       transition={{
         duration: 0.6,
         delay,
