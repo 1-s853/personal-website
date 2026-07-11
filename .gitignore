@@ -5,6 +5,8 @@ node_modules/
 
 # Build output
 dist/
+dist.zip
+source.tar.gz
 build/
 
 # Environment variables

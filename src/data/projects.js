@@ -20,7 +20,7 @@ export const projects = [
     tags: ['Vue.js', 'Spring Boot', 'WebSocket', 'JWT', 'MyBatisPlus'],
     image: '/projects/project-2.webp',
     liveUrl: '',
-    codeUrl: 'https://github.com/1-s853/IntelliCommunity',
+    codeUrl: '',
     featured: true,
     category: 'web',
     year: '2025',

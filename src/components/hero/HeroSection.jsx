@@ -34,6 +34,7 @@ function HeroSection({ userName }) {
 
   return (
     <section className="hero-section">
+      <div className="hero-bg-full" />
       <ShaderBackground />
       <div className="hero-section__inner">
         {prefersReducedMotion ? (

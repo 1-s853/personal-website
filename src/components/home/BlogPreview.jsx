@@ -1,12 +1,15 @@
+import { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { blogPosts } from '../../data/blog-posts';
+import { getAllPosts } from '../../utils/loadPosts';
 import AnimatedSection from '../ui/AnimatedSection';
 import BentoCard from '../ui/BentoCard';
 import SectionTitle from '../ui/SectionTitle';
 import TagBadge from '../ui/TagBadge';
 
 function BlogPreview() {
+  const posts = useMemo(() => getAllPosts(), []);
+
   return (
     <AnimatedSection className="home-grid__blog" as="section">
       <SectionTitle
@@ -15,20 +18,22 @@ function BlogPreview() {
         description="不一定都很系统，有些只是当下想记下来、以后想再回头看的东西。"
       />
       <div className="blog-preview-grid">
-        {blogPosts.map((post) => (
-          <BentoCard key={post.slug} className="blog-card" gridSpan="grid-span-2x1">
-            <div className="blog-card__meta">
-              <span>{post.date}</span>
-              <span>{post.readingTime}</span>
-            </div>
-            <h3>{post.title}</h3>
-            <p>{post.excerpt}</p>
-            <div className="blog-card__tags">
-              {post.tags.map((tag) => (
-                <TagBadge key={tag}>{tag}</TagBadge>
-              ))}
-            </div>
-          </BentoCard>
+        {posts.map((post) => (
+          <Link key={post.slug} to={`/blog/${post.slug}`} style={{ display: 'block', minHeight: '100%' }}>
+            <BentoCard className="blog-card" gridSpan="grid-span-2x1">
+              <div className="blog-card__meta">
+                <span>{post.date}</span>
+                <span>{post.readingTime || ''}</span>
+              </div>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+              <div className="blog-card__tags">
+                {post.tags.map((tag) => (
+                  <TagBadge key={tag}>{tag}</TagBadge>
+                ))}
+              </div>
+            </BentoCard>
+          </Link>
         ))}
       </div>
       <Link className="section-link" to="/blog">

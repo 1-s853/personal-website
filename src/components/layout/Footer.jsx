@@ -39,6 +39,34 @@ function Footer() {
         <p className="site-footer__copyright">
           © 2026 {profile.name}. Built with React + Vite + Tailwind.
         </p>
+        {profile.icp && (
+          <p className="site-footer__icp">
+            <a
+              href="https://beian.miit.gov.cn/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {profile.icp}
+            </a>
+          </p>
+        )}
+        {profile.gongAnBeiAn && (
+          <p className="site-footer__icp">
+            <a
+              href="https://www.beian.gov.cn/"
+              target="_blank"
+              rel="noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+            >
+              <img
+                src="/gongan-beian.png"
+                alt="公安备案图标"
+                style={{ width: 18, height: 18 }}
+              />
+              {profile.gongAnBeiAn}
+            </a>
+          </p>
+        )}
       </div>
     </footer>
   );

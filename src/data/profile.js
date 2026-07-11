@@ -18,6 +18,8 @@ export const profile = {
   },
   resumeLink: '',
   githubUsername: '1-s853',
+  icp: '冀ICP备2026024125号',
+  gongAnBeiAn: '冀公网安备13010902000583号',
   socialLinks: [
     { label: 'GitHub', href: 'https://github.com/1-s853' },
     { label: 'B站', href: 'https://space.bilibili.com/504758753' },

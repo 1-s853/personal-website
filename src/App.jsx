@@ -1,17 +1,36 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import HomePage from './pages/HomePage';
-import ProjectsPage from './pages/ProjectsPage';
-import BlogPage from './pages/BlogPage';
-import BlogPostPage from './pages/BlogPostPage';
-import ContactPage from './pages/ContactPage';
-import SplashScreen from './components/splash/SplashScreen';
+import ScrollToTop from './components/ui/ScrollToTop';
 import { useTheme } from './hooks/useTheme';
+import { useLanguage } from './hooks/useLanguage';
+
+const SplashScreen = lazy(() => import('./components/splash/SplashScreen'));
+const HomePage = lazy(() => import('./pages/HomePage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+
+function PageLoader() {
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      minHeight: '60vh', color: 'var(--fg-muted)',
+    }}>
+      <div style={{
+        width: 32, height: 32, border: '3px solid var(--border)',
+        borderTopColor: 'var(--primary)', borderRadius: '50%',
+        animation: 'spin 0.6s linear infinite',
+      }} />
+    </div>
+  );
+}
 
 function App() {
   const { theme, toggleTheme } = useTheme();
+  const { lang, toggleLanguage } = useLanguage();
   const [user, setUser] = useState(null);
   const [showSplash, setShowSplash] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -53,14 +72,19 @@ function App() {
   if (loading) return null;
 
   if (showSplash) {
-    return <SplashScreen onEnter={handleEnter} />;
+    return (
+      <Suspense fallback={null}>
+        <SplashScreen lang={lang} onToggleLang={toggleLanguage} onEnter={handleEnter} />
+      </Suspense>
+    );
   }
 
   return (
     <div className="app-shell">
-      <Navbar userName={user?.name} theme={theme} onToggleTheme={toggleTheme} onLogout={handleLogout} />
+      <Navbar userName={user?.name} userAvatar={user?.avatar} theme={theme} onToggleTheme={toggleTheme} onLogout={handleLogout} />
       <main className="app-main">
-        <Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
           <Route path="/" element={<HomePage userName={user?.name} />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/blog" element={<BlogPage />} />
@@ -68,7 +92,9 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
+      <ScrollToTop />
       <Footer />
     </div>
   );

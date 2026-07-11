@@ -1,20 +1,13 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { blogPosts } from '../data/blog-posts';
+import { getPostBySlug } from '../utils/loadPosts';
 import AnimatedSection from '../components/ui/AnimatedSection';
 import TagBadge from '../components/ui/TagBadge';
-
-function ContentBlock({ block }) {
-  if (block.type === 'heading') {
-    return <h2 className="post-detail__heading">{block.text}</h2>;
-  }
-  return <p>{block.text}</p>;
-}
 
 function BlogPostPage() {
   const { slug } = useParams();
 
-  const post = useMemo(() => blogPosts.find((item) => item.slug === slug), [slug]);
+  const post = useMemo(() => getPostBySlug(slug), [slug]);
 
   if (!post) {
     return (
@@ -46,11 +39,10 @@ function BlogPostPage() {
           ))}
         </div>
 
-        <div className="post-detail__body">
-          {post.content.map((block, index) => (
-            <ContentBlock key={index} block={block} />
-          ))}
-        </div>
+        <div
+          className="post-detail__body"
+          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+        />
       </div>
     </AnimatedSection>
   );
